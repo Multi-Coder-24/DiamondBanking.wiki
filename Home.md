@@ -1,43 +1,31 @@
-# This wiki will show you how to use all features of the mod.
+# This wiki will guide you through all of the features of the mod.
 
-## The features
-* An effective economy based upon the long-standing system of diamonds as currency.
-* A Simple shopping system that uses signs and chests.
+Diamond Banking is an economy mod that elevates the long established usage of diamonds as a currency by providing a simple virtual accounting. We have created our mod with the intention of being a secure and traceable economy system, by tying your virtual balance to your game profile unique ID (referred to as UID from here onwards) which is by it's name unique and only you have this. This in turn means that only you and server admins can effectively access your diamonds.
 
-### The Diamond Bank
-This section covers all of the Diamond Bank Commands and what they do.
-***
-/Diamond Bank Balance
-This command is used to view your current balance, the balance will always be shown in terms of diamonds and not diamond blocks.
+---
+## Server Side information
 
-/Diamond Bank Deposit
-For this command to work you need to be holding either diamonds or diamond blocks in your main hand.
-The Command will automatically count the diamonds and will also count and effectively convert diamond blocks into diamonds.
-Once Ran you will get a message telling you how many diamonds you have deposited and what your new balance is.
+On the server there is a couple of things admins can do to settle any dispute between players, When recieving a report of a dispute by one or both parties the players should be told to send the transaction ID (referred to as TRN from here onwards) across with the report as this will speed up the process. It is encouragged but not required that they send their TRN .json file over to assist, however admins should NOT rely on the player sent files as they are human readable and can be tampered with to reflect their own interest. The server will have a folder called "Diamond Banking Server" and inside are TRN .json files that were generated during the transaction. Admins have the option of opening the file using a file browser (please consult your hosting providers information on how to open files) or they can use the admin command (this command requires OP privilege) **/DBECon Transaction "TRN"** this will directly read the associated file from the server and display the information as follows.<br>
+Transaction ID: TRN<br>
+Payee ID: UID<br>
+Payor ID: UID<br>
+Amount: *<br>
+Timestamp: 01/01/1990 00:00:00<br>
+Admins can then use this information to confirm the report and if it accurate, should the player/s send you their json file you can check the information to see if it matches.
 
-/Diamond Bank Withdraw {Amount}
-Making sure you type a whole number in where the {Amount} is, The Diamond Bank will check your balance to see if you have the funds,
-As long as you have enough diamonds the command will also do an automatic conversion to diamond blocks†
+---
 
-/Diamond Bank Pay {Player} {Amount}
-This command requires that the player you wish to pay is online. If this is the case the bank will check if you have the funds.
-Should you not have the funds both you and the payer you are paying will get a message stating that the transaction cannot be complete,
-You will be told your balance in your message, but the other player will not be told your balance.
-If the transaction is successful both the server and players will have a transaction record††.
+## Client Side information
 
-***
-### Diamond Bank Shop
-This section covers all of the shopping-based commands and how to use them.
-***
-/DBEcon Shop {Sign Block Position} {Price} {Stock Chest Block Position}
-For this command to work you need to hold what you wish to sell and make sure you hold the amount of that item you wish to sell as well.
-Making sure that you enter the command correctly the sign will become waxed, as long as you have stock in the chest other players can purchase the items.
-You can also use the same chest for multiple shops. All purchases are stored on the server side in case you are offline. To retrieve your funds, use the command below.
+As a player you have several commands that you use to effectively use your virtual account and setup your own shops. Before we go into detail on the commands it is important to note that all transactions are logged and saved both on the server and on your client side, to view the transaction you open your minecraft folder and open the folder called "Diamond Banking" inside this folder are .json files with the prefix TRN- followed by your transaction ID (referred to as TRN from here onwards) these .json files are essential as they are the record of each transaction between you and another player or your shop and another player. Should you have a dispute with another player it is required that you provide the TRN to the server admins so they can view the transaction directly, You may also provide your .json file to the admin however they are informed to rely on the server saved file more than files submitted by players as the .json files can be altered.<br>
+### The list of commands with descriptions
+- **/Diamond Bank Balance** This displays your virtual account balance.
+- **/Diamond Bank Deposit** This will deposit the currently held stack into your account providing the item is Diamonds or Diamond Blocks
+- **/Diamond Bank Withdraw {Amount} {Compact}** The Amount is the number of diamonds to withdraw, Compact is either true or false. When true if you specify 9 or more in the amount the added stacks are automatically compacted into blocks.
+- **/Diamond Economy Pay {Player} {Amount}** The Player is the online player you are paying the Amount is the number of diamonds you are paying the player, Both you and the player receive messages if the transaction succeeds or fails.
+- **/Diamond Economy Shop {Sign Block Position} {Price} {Stock Chest Position}** The sign block position is used as the shop front and is what players will click on to buy the item. It is required that you specify the item and price on the sign before using this command as the sign becomes waxed once this command is used. The Price is the number of diamonds to sell for. The Stock chest position is the block position of the chest used for stock (MUST be in the same dimension) which means you could keep your stock chests at your base or farm and the sign could be in a common area (following individual server rules). When you run the command you need to hold the exact item you intend to sell for example if you were selling 6 Ender Pearls for 2 Diamonds you need to hold 6 Ender Pearls in your hand and not just 1, We will be adding an alternative way in later versions.
 
-/Diamond Bank Merchant Process
-This command processes all of your shop purchases and pays the diamonds into your account. Please note that the transaction references will be dated from the time of purchase and not the time of running this command as both the server and customer have already processed the payment.
+- **/Diamond Economy Process** This command is used to process all transactions from all of your shops, currently every transaction will send a message of the TRN which may be quite overwhelming on larger servers or servers with frequent purchases. We will provide an alternative in later versions.
 
-***
-†At this current time there is no way to disable the automatic conversion.
-
-††The Transaction record is a .json file which is located in a subfolder of the game directory. *If you use a 3rd party launcher please see their information regarding minecraft game directory location. The subfolder is called Diamond Bank. **On Servers the folder is Diamond Bank Server
+## And that covers everything you need to know
+## To view this wiki at anytime use the command /Diamond Banking Help to get a link
