@@ -1,4 +1,4 @@
-# This wiki will guide you through all of the features of the mod.
+# This wiki will guide you through all of the features of the mod. Version 2.0.0+
 
 Diamond Banking is an economy mod that elevates the long established usage of diamonds as a currency by providing a simple virtual accounting. We have created our mod with the intention of being a secure and traceable economy system, by tying your virtual balance to your game profile unique ID (referred to as UID from here onwards) which is by it's name unique and only you have this. This in turn means that only you and server admins can effectively access your diamonds.
 
