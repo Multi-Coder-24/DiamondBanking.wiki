@@ -27,5 +27,5 @@ As a player you have several commands that you use to effectively use your virtu
 
 - **/Diamond Economy Process** This command is used to process all transactions from all of your shops, currently every transaction will send a message of the TRN which may be quite overwhelming on larger servers or servers with frequent purchases. We will provide an alternative in later versions.
 
-## And that covers everything you need to know
+And that covers everything you need to know
 ## To view this wiki at anytime use the command /Diamond Banking Help to get a link
